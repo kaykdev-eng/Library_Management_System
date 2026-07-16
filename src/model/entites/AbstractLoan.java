@@ -15,7 +15,7 @@ public abstract class AbstractLoan implements Comparable<AbstractLoan>, FineCalc
 
     public AbstractLoan(int id, String userName, MaterialType materialTitle, LocalDate dueDate, LocalDate returnDate) {
         if(returnDate.isBefore(dueDate)) {
-            throw new InvalidDateException("ERROR");
+            throw new InvalidDateException("ERROR: return date cannot be before due date");
         }
         this.id = id;
         this.userName = userName;

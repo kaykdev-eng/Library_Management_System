@@ -32,6 +32,7 @@ public class Program {
             try {
                 showMenu();
                 option = sc.nextInt();
+                sc.nextLine();
                 switch (option) {
                     case 1 :
                         registerBookLoan(sc, service);
@@ -51,6 +52,9 @@ public class Program {
                     case 6 :
                         importCSV(sc, service);
                         break;
+                    case 0 :
+                        System.out.println("Good Bye!");
+                        break;
                     default :
                         throw new InputMismatchException("ERROR!");
                 }
@@ -62,7 +66,7 @@ public class Program {
             } catch (LoanNotFoundException e) {
                 System.out.println("Loan not found: " + e.getMessage());
             } catch (IllegalArgumentException e) {
-                System.out.println("Invalid data: " + e.getMessage());
+                System.out.println("Illegal argument: " + e.getMessage());
             } catch (DateTimeParseException e) {
                 System.out.println("Invalid date: " + e.getMessage());
             } catch (InvalidDateException e) {
@@ -169,8 +173,7 @@ public class Program {
     public static void importCSV(Scanner sc, LoanService service) {
         System.out.print("PATH: ");
         String path = sc.nextLine();
-
-        service.loadCSV(path);
         System.out.println("CSV imported successfully!");
+        service.loadCSV(path);
     }
 }

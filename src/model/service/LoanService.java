@@ -61,8 +61,8 @@ public class LoanService {
     public void loadCSV(String path) {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         try(BufferedReader br = new BufferedReader(new FileReader(path))) {
+            System.out.println(path);
             String line;
-            br.readLine();
             while((line = br.readLine()) != null) {
                 String[] fields = line.split(",");
                 int id = Integer.parseInt(fields[0]);
